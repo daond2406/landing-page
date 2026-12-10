@@ -21,3 +21,12 @@ Quy tắc chi tiết nằm trong `.claude/rules/`, mỗi file một chủ đề.
 | `company-info.md` | Thông tin công ty MediaX | HTML/content/app |
 | `code-style.md` | Quy tắc code | ts/tsx/js/css/html |
 | `quality.md` | Accessibility, hiệu năng, SEO | HTML/app/components |
+
+## Git Worktrees Workflow
+
+Khi cần phát triển nhiều tính năng song song:
+
+1. Tạo worktree riêng cho mỗi tính năng, đặt cạnh thư mục dự án: `git worktree add ../[project]-[feature] -b feature/[feature]`
+2. Mỗi worktree là thư mục độc lập — agent chỉ làm việc trong thư mục của mình.
+3. Không sửa `index.html` hoặc các file dùng chung (shared) trừ khi được yêu cầu rõ ràng.
+4. Sau khi xong, commit trong branch, merge về `main`, rồi xóa worktree đã dùng.

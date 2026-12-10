@@ -15,5 +15,5 @@ Mỗi section của landing page là một component độc lập trong `compone
 
 ## Bản HTML tĩnh hiện tại
 
-- `index.html` — landing page; mọi nút "Liên hệ" trỏ tới `lien-he.html`.
-- `lien-he.html` — form liên hệ (tên, email, SĐT, nội dung), gửi qua Web3Forms tới hello@mediax.com.vn. Hằng `ACCESS_KEY` trong script còn `TODO:`; thêm `#demo` vào URL để xem trước thông báo thành công mà không gửi dữ liệu.
+- `index.html` — landing page; mọi nút "Liên hệ" trỏ tới `contact.html`.
+- `contact.html` — form liên hệ (tên, email, SĐT, nội dung), gửi qua Web3Forms tới hello@mediax.com.vn. Hằng `ACCESS_KEY` trong script còn `TODO:`; thêm `#demo` vào URL để xem trước thông báo thành công mà không gửi dữ liệu.
