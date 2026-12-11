@@ -1,0 +1,1066 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MediaX — Trí tuệ nhân tạo tiên phong cho Việt Nam</title>
+    <meta
+      name="description"
+      content="MediaX phát triển tác nhân AI tùy chỉnh, phần mềm tích hợp AI và Doc Copilot, thiết kế riêng cho ngôn ngữ và thị trường Việt Nam."
+    />
+    <meta property="og:title" content="MediaX — Trí tuệ nhân tạo tiên phong cho Việt Nam" />
+    <meta
+      property="og:description"
+      content="Trao quyền cho doanh nghiệp và cộng đồng Việt Nam bằng đổi mới AI."
+    />
+    <meta name="theme-color" content="#f4f3ef" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* Token màu và lưới: một họ chữ, một màu nhấn, chỉ dùng đường kẻ mảnh */
+      :root {
+        --bg: #f4f3ef;
+        --fg: #141413;
+        --fg-muted: #54534e;
+        --rule: #d3d1c9;
+        --accent: #2f4a6d;
+        --font: "Archivo", "Helvetica Neue", Arial, sans-serif;
+        --pad: 20px;
+        --gap: 24px;
+        --space: 80px;
+        --nav-h: 64px;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: var(--nav-h);
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--fg);
+        font-family: var(--font);
+        font-size: 1rem;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        overflow-wrap: break-word;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      ul,
+      ol {
+        list-style: none;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      .wrap {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 0 var(--pad);
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        column-gap: var(--gap);
+      }
+
+      /* Mỗi section mở đầu bằng một đường kẻ đậm hơn một chút */
+      .section {
+        padding-bottom: var(--space);
+      }
+
+      .section > .wrap > .grid {
+        border-top: 1px solid var(--fg);
+        padding-top: 16px;
+      }
+
+      .label {
+        font-size: 0.875rem;
+        font-weight: 500;
+        margin-bottom: 32px;
+        display: flex;
+        gap: 16px;
+        align-self: start;
+      }
+
+      .label span:first-child {
+        color: var(--accent);
+        font-variant-numeric: tabular-nums;
+        min-width: 2ch;
+      }
+
+      h1,
+      h2,
+      h3 {
+        font-weight: 500;
+        text-wrap: balance;
+      }
+
+      h1 {
+        font-size: clamp(2.75rem, 8.6vw, 7.25rem);
+        line-height: 1.08;
+        letter-spacing: -0.04em;
+      }
+
+      h2 {
+        font-size: clamp(2rem, 4.4vw, 3.5rem);
+        line-height: 1.14;
+        letter-spacing: -0.03em;
+        max-width: 20ch;
+      }
+
+      h3 {
+        font-size: 1.375rem;
+        line-height: 1.35;
+        letter-spacing: -0.015em;
+      }
+
+      .muted {
+        color: var(--fg-muted);
+      }
+
+      .lead {
+        font-size: 1.125rem;
+        max-width: 48ch;
+        color: var(--fg-muted);
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 32px;
+        min-height: 52px;
+        padding: 0 20px;
+        background: var(--fg);
+        color: var(--bg);
+        font-weight: 500;
+        border: 1px solid var(--fg);
+        transition:
+          background 0.18s,
+          border-color 0.18s;
+      }
+
+      .btn:hover {
+        background: var(--accent);
+        border-color: var(--accent);
+      }
+
+      .tlink {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 44px;
+        font-weight: 500;
+        text-decoration: underline;
+        text-underline-offset: 6px;
+        text-decoration-thickness: 1px;
+        transition: color 0.18s;
+      }
+
+      .tlink:hover {
+        color: var(--accent);
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 16px 32px;
+      }
+
+      /* Thanh điều hướng */
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: var(--bg);
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .nav .wrap {
+        height: var(--nav-h);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      .logo {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        min-width: 44px;
+        font-size: 1.25rem;
+        font-weight: 500;
+        letter-spacing: -0.03em;
+      }
+
+      .links {
+        display: none;
+      }
+
+      .links a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        min-width: 44px;
+        font-size: 1rem;
+      }
+
+      .links a:hover {
+        color: var(--accent);
+      }
+
+      .menu-btn {
+        font: inherit;
+        font-weight: 500;
+        color: var(--fg);
+        background: none;
+        border: 0;
+        min-height: 44px;
+        min-width: 44px;
+        cursor: pointer;
+      }
+
+      /* Không có JS: bỏ nút menu, hiện luôn các liên kết */
+      html:not(.js) .menu-btn {
+        display: none;
+      }
+
+      .menu {
+        border-top: 1px solid var(--rule);
+        padding: 0 var(--pad) 24px;
+        max-height: calc(100dvh - var(--nav-h));
+        overflow-y: auto;
+      }
+
+      .js .menu {
+        display: none;
+      }
+
+      .js .menu.open {
+        display: block;
+      }
+
+      .menu a {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 56px;
+        border-bottom: 1px solid var(--rule);
+        font-size: 1.25rem;
+      }
+
+      /* Hero */
+      .hero {
+        padding: 40px 0 var(--space);
+      }
+
+      .hero-meta {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 8px 24px;
+        font-size: 0.875rem;
+        font-weight: 500;
+        border-bottom: 1px solid var(--rule);
+        padding-bottom: 16px;
+        margin-bottom: 48px;
+      }
+
+      .hero h1 {
+        max-width: 11.5em;
+        margin-bottom: 56px;
+      }
+
+      .hero .grid {
+        row-gap: 32px;
+        border-top: 1px solid var(--rule);
+        padding-top: 24px;
+      }
+
+      /* Dịch vụ */
+      .services {
+        margin-top: 56px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        column-gap: var(--gap);
+        row-gap: 56px;
+      }
+
+      .service {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .service h3 {
+        margin-bottom: 12px;
+        max-width: 22ch;
+      }
+
+      .service p {
+        margin-bottom: 24px;
+        max-width: 44ch;
+      }
+
+      .service ul {
+        align-self: stretch;
+        margin-bottom: 8px;
+      }
+
+      .service li {
+        border-top: 1px solid var(--rule);
+        padding: 12px 0;
+      }
+
+      .service li:last-child {
+        border-bottom: 1px solid var(--rule);
+      }
+
+      /* Doc Copilot */
+      .features {
+        margin-top: 48px;
+      }
+
+      .features > div {
+        display: grid;
+        gap: 4px var(--gap);
+        border-top: 1px solid var(--rule);
+        padding: 16px 0;
+      }
+
+      .features > div:last-child {
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .features dt {
+        font-weight: 500;
+      }
+
+      .features dd {
+        color: var(--fg-muted);
+      }
+
+      .doc-intro {
+        margin: 24px 0 32px;
+      }
+
+      figure {
+        margin-top: 56px;
+      }
+
+      .mock {
+        border: 1px solid var(--fg);
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .mock-col {
+        padding: 20px;
+      }
+
+      .mock-col + .mock-col {
+        border-top: 1px solid var(--fg);
+      }
+
+      .mock-head {
+        font-size: 0.8125rem;
+        color: var(--fg-muted);
+        margin-bottom: 20px;
+      }
+
+      .question {
+        font-size: 1.25rem;
+        font-weight: 500;
+        line-height: 1.4;
+        letter-spacing: -0.01em;
+        margin-bottom: 16px;
+      }
+
+      .mock sup {
+        color: var(--accent);
+        font-weight: 500;
+        padding-left: 2px;
+        line-height: 0;
+      }
+
+      .source {
+        display: grid;
+        grid-template-columns: 24px minmax(0, 1fr) auto;
+        gap: 8px;
+        border-top: 1px solid var(--rule);
+        padding: 12px 0;
+      }
+
+      .source b {
+        font-weight: 500;
+        color: var(--accent);
+      }
+
+      figcaption {
+        font-size: 0.875rem;
+        color: var(--fg-muted);
+        padding-top: 12px;
+      }
+
+      /* Quy trình */
+      .steps {
+        margin-top: 56px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        column-gap: var(--gap);
+      }
+
+      .steps li {
+        border-top: 1px solid var(--rule);
+        padding: 20px 0 32px;
+      }
+
+      .num {
+        display: block;
+        font-size: 3.5rem;
+        line-height: 1;
+        letter-spacing: -0.04em;
+        font-variant-numeric: tabular-nums;
+        margin-bottom: 32px;
+      }
+
+      .steps h3 span {
+        display: block;
+        font-size: 0.875rem;
+        font-weight: 400;
+        color: var(--fg-muted);
+        letter-spacing: 0;
+      }
+
+      .steps p {
+        margin-top: 12px;
+        max-width: 36ch;
+        color: var(--fg-muted);
+      }
+
+      /* Nghiên cứu */
+      .posts {
+        margin-top: 56px;
+      }
+
+      .post {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 24px;
+        gap: 4px 16px;
+        align-items: baseline;
+        min-height: 64px;
+        padding: 20px 0;
+        border-top: 1px solid var(--rule);
+        transition: color 0.18s;
+      }
+
+      .posts li:last-child .post {
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .post:hover {
+        color: var(--accent);
+      }
+
+      .post time {
+        grid-column: 1 / -1;
+        font-size: 0.875rem;
+        color: var(--fg-muted);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .post h3 {
+        font-weight: 400;
+        font-size: 1.25rem;
+      }
+
+      .post i {
+        font-style: normal;
+        text-align: right;
+      }
+
+      /* Kêu gọi hành động */
+      .cta h2 {
+        font-size: clamp(2.5rem, 7vw, 6rem);
+        line-height: 1.1;
+        letter-spacing: -0.04em;
+        max-width: 13ch;
+        margin-bottom: 40px;
+      }
+
+      .cta .lead {
+        margin-bottom: 32px;
+      }
+
+      /* Chân trang */
+      footer {
+        border-top: 1px solid var(--fg);
+        padding: 40px 0;
+      }
+
+      .foot {
+        row-gap: 40px;
+      }
+
+      .foot h2 {
+        font-size: 0.875rem;
+        letter-spacing: 0;
+        margin-bottom: 8px;
+        color: var(--fg-muted);
+      }
+
+      .foot a {
+        display: flex;
+        width: fit-content;
+        align-items: center;
+        min-height: 44px;
+        min-width: 44px;
+      }
+
+      .foot a:hover {
+        color: var(--accent);
+      }
+
+      .foot address {
+        font-style: normal;
+        padding: 10px 0;
+        max-width: 28ch;
+      }
+
+      .legal {
+        margin-top: 48px;
+        padding-top: 20px;
+        border-top: 1px solid var(--rule);
+        font-size: 0.875rem;
+        color: var(--fg-muted);
+      }
+
+      @media (min-width: 600px) {
+        .features > div {
+          grid-template-columns: 1fr 2fr;
+        }
+
+        .steps {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .foot {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .post {
+          grid-template-columns: 8.5rem minmax(0, 1fr) 24px;
+        }
+
+        .post time {
+          grid-column: auto;
+        }
+      }
+
+      @media (min-width: 900px) {
+        :root {
+          --pad: 40px;
+          --space: 144px;
+          --nav-h: 72px;
+        }
+
+        .grid {
+          grid-template-columns: repeat(12, minmax(0, 1fr));
+        }
+
+        .links {
+          display: flex;
+          gap: 32px;
+        }
+
+        .menu-btn,
+        .js .menu.open,
+        .menu {
+          display: none;
+        }
+
+        .label {
+          grid-column: 1 / 4;
+          margin-bottom: 0;
+          padding-top: 6px;
+        }
+
+        .body {
+          grid-column: 4 / 13;
+        }
+
+        .hero {
+          padding-top: 56px;
+        }
+
+        .hero-meta {
+          margin-bottom: 96px;
+        }
+
+        .hero h1 {
+          margin-bottom: 96px;
+        }
+
+        .hero .lead {
+          grid-column: 4 / 9;
+        }
+
+        .hero .actions {
+          grid-column: 9 / 13;
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .services {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .mock {
+          grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+        }
+
+        .mock-col {
+          padding: 32px;
+        }
+
+        .mock-col + .mock-col {
+          border-top: 0;
+          border-left: 1px solid var(--fg);
+        }
+
+        .foot {
+          grid-template-columns: repeat(12, minmax(0, 1fr));
+        }
+
+        .foot > :nth-child(1) {
+          grid-column: 1 / 4;
+        }
+
+        .foot > :nth-child(2) {
+          grid-column: 4 / 7;
+        }
+
+        .foot > :nth-child(3) {
+          grid-column: 7 / 10;
+        }
+
+        .foot > :nth-child(4) {
+          grid-column: 10 / 13;
+        }
+      }
+
+      @media (min-width: 1100px) {
+        .steps {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+      }
+
+      /* Hiệu ứng xuất hiện khi cuộn; chỉ bật khi có JS */
+      .js .reveal {
+        opacity: 0;
+        transform: translateY(12px);
+        transition:
+          opacity 0.6s ease,
+          transform 0.6s ease;
+        transition-delay: calc(var(--i, 0) * 80ms);
+      }
+
+      .js .reveal.in {
+        opacity: 1;
+        transform: none;
+      }
+
+      .js.shot .reveal {
+        transition: none;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        .js .reveal {
+          opacity: 1;
+          transform: none;
+          transition: none;
+        }
+      }
+    </style>
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+  </head>
+
+  <body>
+    <header class="nav">
+      <div class="wrap">
+        <a class="logo" href="#top">MediaX</a>
+        <nav class="links" aria-label="Điều hướng chính">
+          <a href="#dich-vu">Dịch vụ</a>
+          <a href="#doc-copilot">Doc Copilot</a>
+          <a href="#quy-trinh">Quy trình</a>
+          <a href="#nghien-cuu">Nghiên cứu</a>
+          <a href="../contact.html">Liên hệ</a>
+        </nav>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
+          Menu
+        </button>
+      </div>
+      <nav class="menu" id="menu" aria-label="Điều hướng di động">
+        <a href="#dich-vu">Dịch vụ</a>
+        <a href="#doc-copilot">Doc Copilot</a>
+        <a href="#quy-trinh">Quy trình</a>
+        <a href="#nghien-cuu">Nghiên cứu</a>
+        <a href="../contact.html">Liên hệ <span aria-hidden="true">→</span></a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <!-- Hero -->
+      <section class="hero" aria-labelledby="h-hero">
+        <div class="wrap">
+          <p class="hero-meta reveal">
+            <span>MediaX — Hà Nội, Việt Nam</span>
+            <span lang="en">Built for the AI Era</span>
+          </p>
+          <h1 id="h-hero" class="reveal" style="--i: 1">
+            Trí&nbsp;tuệ nhân&nbsp;tạo tiên&nbsp;phong cho Việt&nbsp;Nam
+          </h1>
+          <div class="grid">
+            <p class="lead reveal" style="--i: 2">
+              Trao quyền cho doanh nghiệp và cộng đồng Việt Nam bằng đổi mới AI. Giải pháp AI và
+              phần mềm thiết kế riêng cho ngôn ngữ và thị trường Việt Nam.
+            </p>
+            <div class="actions reveal" style="--i: 3">
+              <a class="btn" href="../contact.html"
+                >Liên hệ tư vấn <span aria-hidden="true">→</span></a
+              >
+              <a class="tlink" href="#dich-vu">Xem dịch vụ</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dịch vụ -->
+      <section class="section" id="dich-vu" aria-labelledby="h-services">
+        <div class="wrap">
+          <div class="grid">
+            <p class="label reveal"><span>01</span><span>Dịch vụ</span></p>
+            <div class="body">
+              <h2 id="h-services" class="reveal">
+                Hai dịch vụ, thiết kế riêng cho từng doanh nghiệp.
+              </h2>
+              <div class="services">
+                <article class="service reveal" style="--i: 1">
+                  <h3>Tác nhân AI tùy chỉnh cho doanh nghiệp</h3>
+                  <p class="muted">Thiết kế và triển khai AI agent cho các công việc:</p>
+                  <ul>
+                    <li>Chăm sóc khách hàng B2B</li>
+                    <li>Hỗ trợ nghiệp vụ nội bộ</li>
+                    <li>Trợ lý tra cứu tri thức</li>
+                  </ul>
+                  <a class="tlink" href="../contact.html">Trao đổi về AI agent</a>
+                </article>
+                <article class="service reveal" style="--i: 2">
+                  <h3>Phát triển phần mềm theo yêu cầu &amp; tích hợp AI</h3>
+                  <p class="muted">Làm tiếp trên hệ thống quản lý bạn đang dùng:</p>
+                  <ul>
+                    <li>Nâng cấp, mở rộng phần mềm hiện có</li>
+                    <li>Tự động hóa quy trình bằng AI</li>
+                    <li>Khai thác insight từ dữ liệu</li>
+                  </ul>
+                  <a class="tlink" href="../contact.html">Trao đổi về phần mềm</a>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Doc Copilot -->
+      <section class="section" id="doc-copilot" aria-labelledby="h-doc">
+        <div class="wrap">
+          <div class="grid">
+            <p class="label reveal"><span>02</span><span>Sản phẩm</span></p>
+            <div class="body">
+              <h2 id="h-doc" class="reveal">
+                Doc Copilot: hỏi tài liệu, nhận câu trả lời có nguồn.
+              </h2>
+              <p class="lead doc-intro reveal" style="--i: 1">
+                Phần mềm quản lý tài liệu tích hợp AI, giúp tiết kiệm 90% thời gian tra cứu.
+              </p>
+              <div class="reveal" style="--i: 2">
+                <a
+                  class="btn"
+                  href="https://doccopilot.mediax.com.vn/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Xem demo Doc Copilot <span aria-hidden="true">↗</span></a
+                >
+              </div>
+
+              <figure class="reveal">
+                <div class="mock">
+                  <div class="mock-col">
+                    <p class="mock-head">Câu hỏi</p>
+                    <p class="question">Điều khoản thanh toán trong hợp đồng này là gì?</p>
+                    <p>
+                      Hợp đồng quy định thanh toán theo từng giai đoạn nghiệm thu.<sup>1</sup> Hồ sơ
+                      đề nghị thanh toán được liệt kê trong phụ lục.<sup>2</sup>
+                    </p>
+                  </div>
+                  <div class="mock-col">
+                    <p class="mock-head">Nguồn trích dẫn</p>
+                    <ol>
+                      <li class="source"><b>1</b><span>hop-dong.pdf</span><span>tr. 4</span></li>
+                      <li class="source"><b>2</b><span>phu-luc.docx</span><span>tr. 2</span></li>
+                    </ol>
+                  </div>
+                </div>
+                <figcaption>Giao diện minh hoạ — tên tệp và nội dung chỉ là ví dụ.</figcaption>
+              </figure>
+
+              <dl class="features">
+                <div class="reveal">
+                  <dt>Hỏi đáp trên tệp</dt>
+                  <dd>Đặt câu hỏi trực tiếp trên file PDF, DOCX.</dd>
+                </div>
+                <div class="reveal" style="--i: 1">
+                  <dt>Truy xuất ngữ cảnh</dt>
+                  <dd>Tìm phần nội dung liên quan đến câu hỏi.</dd>
+                </div>
+                <div class="reveal" style="--i: 2">
+                  <dt>Tổng hợp &amp; tóm tắt</dt>
+                  <dd>Tổng hợp thông tin và rút gọn tài liệu.</dd>
+                </div>
+                <div class="reveal" style="--i: 3">
+                  <dt>Trích dẫn nguồn</dt>
+                  <dd>Mỗi câu trả lời chỉ rõ trang và file.</dd>
+                </div>
+                <div class="reveal" style="--i: 4">
+                  <dt>Tích hợp</dt>
+                  <dd>Google Drive, NAS, SharePoint, Notion.</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quy trình -->
+      <section class="section" id="quy-trinh" aria-labelledby="h-process">
+        <div class="wrap">
+          <div class="grid">
+            <p class="label reveal"><span>03</span><span>Quy trình</span></p>
+            <div class="body">
+              <h2 id="h-process" class="reveal">Bốn bước, từ bài&nbsp;toán đến vận hành.</h2>
+              <ol class="steps">
+                <li class="reveal">
+                  <span class="num" aria-hidden="true">1</span>
+                  <h3>Khám phá <span lang="en">Discover</span></h3>
+                  <p>Tìm hiểu quy trình, dữ liệu và mục tiêu của doanh nghiệp.</p>
+                </li>
+                <li class="reveal" style="--i: 1">
+                  <span class="num" aria-hidden="true">2</span>
+                  <h3>Xây dựng <span lang="en">Build</span></h3>
+                  <p>Phát triển giải pháp phù hợp với bài toán đã thống nhất.</p>
+                </li>
+                <li class="reveal" style="--i: 2">
+                  <span class="num" aria-hidden="true">3</span>
+                  <h3>Triển khai <span lang="en">Deploy</span></h3>
+                  <p>Đưa vào sử dụng và tích hợp với hệ thống sẵn có.</p>
+                </li>
+                <li class="reveal" style="--i: 3">
+                  <span class="num" aria-hidden="true">4</span>
+                  <h3>Cải tiến <span lang="en">Improve</span></h3>
+                  <p>Theo dõi phản hồi và điều chỉnh để hệ thống tốt dần lên.</p>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Nghiên cứu -->
+      <section class="section" id="nghien-cuu" aria-labelledby="h-research">
+        <div class="wrap">
+          <div class="grid">
+            <p class="label reveal"><span>04</span><span>Nghiên cứu</span></p>
+            <div class="body">
+              <h2 id="h-research" class="reveal">Bài viết nghiên&nbsp;cứu của MediaX.</h2>
+              <ul class="posts">
+                <li class="reveal">
+                  <a
+                    class="post"
+                    href="https://mediax.com.vn/vi/our-research.html"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <time datetime="2026-01-09">09/01/2026</time>
+                    <h3>Nâng cao tìm kiếm độ tương đồng hình ảnh</h3>
+                    <i aria-hidden="true">↗</i>
+                  </a>
+                </li>
+                <li class="reveal" style="--i: 1">
+                  <a
+                    class="post"
+                    href="https://mediax.com.vn/vi/our-research.html"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <time datetime="2025-04-29">29/04/2025</time>
+                    <h3>Nâng cao kiểm tra hình ảnh với GLASS</h3>
+                    <i aria-hidden="true">↗</i>
+                  </a>
+                </li>
+                <li class="reveal" style="--i: 2">
+                  <a
+                    class="post"
+                    href="https://mediax.com.vn/vi/our-research.html"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <time datetime="2024-03-04">04/03/2024</time>
+                    <h3>Tóm tắt tin tức tiếng Việt bằng AI với mô hình BERT-LSTM-LSTM</h3>
+                    <i aria-hidden="true">↗</i>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA cuối -->
+      <section class="section cta" aria-labelledby="h-cta">
+        <div class="wrap">
+          <div class="grid">
+            <p class="label reveal"><span>05</span><span>Liên hệ</span></p>
+            <div class="body">
+              <h2 id="h-cta" class="reveal">Vượt qua giới hạn của công nghệ AI.</h2>
+              <p class="lead reveal" style="--i: 1">
+                Hãy cho chúng tôi biết quy trình hoặc bài toán bạn muốn giải quyết.
+              </p>
+              <div class="actions reveal" style="--i: 2">
+                <a class="btn" href="../contact.html"
+                  >Gửi yêu cầu <span aria-hidden="true">→</span></a
+                >
+                <a class="tlink" href="mailto:hello@mediax.com.vn">hello@mediax.com.vn</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <div class="grid foot reveal">
+          <div>
+            <a class="logo" href="#top">MediaX</a>
+            <p class="muted">Trí tuệ nhân tạo tiên phong cho Việt Nam.</p>
+          </div>
+          <nav aria-label="Dịch vụ và sản phẩm">
+            <h2>Dịch vụ &amp; sản phẩm</h2>
+            <a href="#dich-vu">AI agent tùy chỉnh</a>
+            <a href="#dich-vu">Phần mềm &amp; tích hợp AI</a>
+            <a href="#doc-copilot">Doc Copilot</a>
+          </nav>
+          <nav aria-label="Trang">
+            <h2>Công ty</h2>
+            <a href="#quy-trinh">Quy trình</a>
+            <a href="#nghien-cuu">Nghiên cứu</a>
+            <a href="../contact.html">Liên hệ</a>
+          </nav>
+          <div>
+            <h2>Địa chỉ</h2>
+            <address>Tầng 5, tòa V1 The Terra An Hưng, Dương Nội, Hà Nội</address>
+            <a href="tel:0966866616">0966 866 616</a>
+            <a href="mailto:hello@mediax.com.vn">hello@mediax.com.vn</a>
+          </div>
+        </div>
+        <p class="legal reveal">© 2023 – 2026 MediaX</p>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        // Hiện nội dung khi vào viewport, chỉ chạy một lần
+        var items = document.querySelectorAll(".reveal");
+        var shot = location.hash === "#shot";
+        var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        if (shot) document.documentElement.classList.add("shot");
+
+        if (shot || reduced || !("IntersectionObserver" in window)) {
+          items.forEach(function (el) {
+            el.classList.add("in");
+          });
+        } else {
+          var io = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add("in");
+                io.unobserve(entry.target);
+              });
+            },
+            { rootMargin: "0px 0px -5% 0px" },
+          );
+          items.forEach(function (el) {
+            io.observe(el);
+          });
+        }
+
+        // Menu di động
+        var button = document.querySelector(".menu-btn");
+        var menu = document.getElementById("menu");
+
+        function setMenu(open) {
+          menu.classList.toggle("open", open);
+          button.setAttribute("aria-expanded", String(open));
+          button.textContent = open ? "Đóng" : "Menu";
+        }
+
+        button.addEventListener("click", function () {
+          setMenu(!menu.classList.contains("open"));
+        });
+        menu.addEventListener("click", function (event) {
+          if (event.target.closest("a")) setMenu(false);
+        });
+        document.addEventListener("keydown", function (event) {
+          if (event.key === "Escape" && menu.classList.contains("open")) {
+            setMenu(false);
+            button.focus();
+          }
+        });
+        matchMedia("(min-width: 900px)").addEventListener("change", function () {
+          setMenu(false);
+        });
+      })();
+    </script>
+  </body>
+</html>
